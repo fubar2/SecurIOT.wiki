@@ -25,9 +25,9 @@ First, as is always good form, we will ensure that our system is up to date by r
 
 For the Pi to host a stand-alone network (via its Wi-Fi connection) and connect to an existing internet connected network (via its Ethernet port), we will have to make some modifications and install additional software. First we need to install Dnsmasq which handles DNS forwarding and includes a Dynamic Host Configuration Protocol (DHCP) server. DHCP assigns IP addresses (and other settings) on the fly and is a core component of our new setup. Since we are changing quite a few things we will need to stop the associated services. Run these three commands:
 
-> sudo apt-get install dnsmasq hostapd
-> sudo systemctl stop dnsmasq
-> sudo systemctl stop hostapd
+> sudo apt-get install dnsmasq hostapd 
+> sudo systemctl stop dnsmasq 
+> sudo systemctl stop hostapd 
 
 Now we have to make sure that our changes have taken hold by rebooting the Pi.
 
