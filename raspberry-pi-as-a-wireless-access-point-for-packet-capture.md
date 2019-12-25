@@ -21,12 +21,15 @@ Setting up the Standalone Network
 First, as is always good form, we will ensure that our system is up to date by running:
 
 > sudo apt-get update
+
 > sudo apt-get upgrade
 
 For the Pi to host a stand-alone network (via its Wi-Fi connection) and connect to an existing internet connected network (via its Ethernet port), we will have to make some modifications and install additional software. First we need to install Dnsmasq which handles DNS forwarding and includes a Dynamic Host Configuration Protocol (DHCP) server. DHCP assigns IP addresses (and other settings) on the fly and is a core component of our new setup. Since we are changing quite a few things we will need to stop the associated services. Run these three commands:
 
 > sudo apt-get install dnsmasq hostapd 
+
 > sudo systemctl stop dnsmasq 
+
 > sudo systemctl stop hostapd 
 
 Now we have to make sure that our changes have taken hold by rebooting the Pi.
@@ -69,19 +72,33 @@ With the DHCP server up and running we can now turn our attention to the access 
 Then add:
 
 > interface=wlan0
+
 > driver=nl80211
+
 > ssid=”NetworkName”
+
 > hw_mode=g
+
 > channel=7
+
 > wmm_enabled=0
+
 > macaddr_acl=0
+
 > auth_algs=1
+
 > ignore_broadcast_ssid=0
+
 > wpa=2
+
 > wpa_passphrase=”password”
+
 > wpa_key_mgmt=WPA-PSK
+
 > wpa_pairwise=TKIP
+
 > rsn_pairwise=CCMP
+
 
 No we need to make this the official system configuration by running:
 
