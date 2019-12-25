@@ -111,6 +111,7 @@ Then scroll down in the file till you find #DAEMON_CONF and change it so it read
 We are now ready to start the services up by running:
 
 > sudo systemctl start hostapd
+
 > sudo systemctl start dnsmasq
 
 Lastly, we need to sort out the routing and iptables by running the following four commands. Start by running:
